@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Cuenta al Centavo</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><div><small>Gastos compartidos</small><h1>Cuenta al Centavo</h1><p>Divide una cuenta con consumos individuales, descuentos y propina. Cada centavo tiene destino.</p></div><div class="mark" aria-hidden="true">÷</div></header>
+  <div class="layout">
+    <section><h2>Detalle de la cuenta</h2><label>Personas, separadas por coma<input id="people" value="Ana, Leo, Sol"></label>
+<label>Consumos<textarea id="items" rows="6" spellcheck="false">Tacos; 186; Ana, Leo
+Agua; 42; Ana
+Ensalada; 115; Sol
+Postre; 85; *</textarea></label>
+<p class="muted">Concepto; importe; personas<br>Usa * para compartir entre todos.</p><hr>
+<div class="row"><label>Descuento ($)<input id="discount" inputmode="decimal" value="20"></label><label>Propina (%)<input id="tip" value="12" inputmode="decimal"></label></div>
+<div class="actions"><button class="primary" id="go">Calcular reparto</button><button id="clear">Limpiar</button></div><p class="error" id="error" role="alert"></p></section>
+    <article><h2>Lo que paga cada quien</h2><div id="out" aria-live="polite"></div><div class="actions"><button id="copy" hidden>Copiar resumen</button></div></article>
+  </div>
+  <footer>Procesamiento local · Sin cuentas ni rastreadores</footer>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</html>
